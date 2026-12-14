@@ -1,0 +1,62 @@
+:root {
+  --navy: #0e1a2b;
+  --navy-soft: #1b2b44;
+  --gold: #b8935a;
+  --gold-dark: #9a7a47;
+  --cream: #f6f2ea;
+  --white: #ffffff;
+  --text: #2a3342;
+  --muted: #6b7686;
+  --danger: #c0392b;
+  --success: #2e7d5b;
+  --radius: 10px;
+  --shadow: 0 10px 30px rgba(14, 26, 43, 0.12);
+  --font-head: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.65;
+  overflow-x: hidden;           /* SRS: no horizontal scroll on mobile */
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+h1, h2, h3 { font-family: var(--font-head); color: var(--navy); line-height: 1.15; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+h3 { font-size: 1.5rem; }
+
+.container { width: min(1180px, 92%); margin-inline: auto; }
+.section { padding: 5rem 0; }
+.section--cream { background: var(--cream); }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: 0.18em;
+  font-size: 0.75rem; font-weight: 600; color: var(--gold-dark);
+  margin-bottom: 0.6rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block; padding: 0.8rem 1.6rem; border-radius: 4px;
+  font-weight: 600; font-size: 0.9rem; letter-spacing: 0.03em;
+  border: 1.5px solid transparent; cursor: pointer;
+  transition: all 0.25s ease;
+}
+.btn--gold { background: var(--gold); color: var(--white); }
+.btn--gold:hover { background: var(--gold-dark); transform: translateY(-2px); }
+.btn--outline { border-color: var(--navy); color: var(--navy); background: transparent; }
+.btn--outline:hover { background: var(--navy); color: var(--white); }
+
+.page-banner {
+  border-bottom: 3px solid var(--gold);
+  background: linear-gradient(180deg, var(--navy-soft) 0%, var(--navy) 100%);
+}
+.page-banner h1 { color: var(--white); }
+.page-banner p { color: #c9d1dd; max-width: 600px; margin-top: 0.8rem; }
