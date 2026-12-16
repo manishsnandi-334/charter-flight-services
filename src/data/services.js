@@ -62,6 +62,15 @@ const services = [
     features: ["Helicopter or Jet Options", "Venue Coordination", "Request a Quote"],
     isActive: true,
   },
+  {
+  id: 8,
+  title: "Corporate Charter",
+  slug: "corporate-charter",
+  description: "Charter flights for company teams and business events.",
+  image: "/images/private-jets.jpg",
+  features: ["Team Travel", "Flexible Schedules"],
+  isActive: false,
+},
 ];
 
 export default services;

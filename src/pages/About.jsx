@@ -2,8 +2,12 @@ import { Link } from "react-router-dom";
 import services from "../data/services";
 import { reasons } from "../data/homeContent";
 import { vision, mission, commitments } from "../data/aboutContent";
+import usePageTitle from "../hooks/usePageTitle";
+
+
 
 export default function About() {
+  usePageTitle("About Us");
   const active = services.filter((s) => s.isActive);
 
   return (

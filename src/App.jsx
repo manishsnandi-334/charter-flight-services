@@ -1,15 +1,17 @@
+import { lazy } from "react";
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Services from "./pages/Services";
-import ServiceDetails from "./pages/ServiceDetails";
-import Destinations from "./pages/Destinations";
-import Gallery from "./pages/Gallery";
-import Contact from "./pages/Contact";
-import FAQ from "./pages/FAQ";
-import Enquiry from "./pages/Enquiry";
-import NotFound from "./pages/NotFound";
+
+const Home = lazy(() => import("./pages/Home"));
+const About = lazy(() => import("./pages/About"));
+const Services = lazy(() => import("./pages/Services"));
+const ServiceDetails = lazy(() => import("./pages/ServiceDetails"));
+const Destinations = lazy(() => import("./pages/Destinations"));
+const Gallery = lazy(() => import("./pages/Gallery"));
+const Contact = lazy(() => import("./pages/Contact"));
+const FAQ = lazy(() => import("./pages/FAQ"));
+const Enquiry = lazy(() => import("./pages/Enquiry"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 export default function App() {
   return (

@@ -1,8 +1,11 @@
 import { useState } from "react";
 import galleryItems, { galleryCategories } from "../data/galleryData";
 import Lightbox from "../components/Lightbox";
+import usePageTitle from "../hooks/usePageTitle";
+
 
 export default function Gallery() {
+usePageTitle("Gallery");
   const [category, setCategory] = useState("All");
   const [active, setActive] = useState(null); // index inside the visible list, or null
 

@@ -2,8 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import FAQAccordion from "../components/FAQAccordion";
 import faqs, { faqCategories } from "../data/faqs";
+import usePageTitle from "../hooks/usePageTitle";
+
 
 export default function FAQ() {
+usePageTitle("FQS");
   const [category, setCategory] = useState("All");
   const visible = category === "All" ? faqs : faqs.filter((f) => f.category === category);
 

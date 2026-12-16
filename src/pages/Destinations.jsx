@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
 import destinations from "../data/destinations";
 import services from "../data/services";
+import usePageTitle from "../hooks/usePageTitle";
+
 
 export default function Destinations() {
+usePageTitle("About Us");
   return (
     <>
       <section className="page-banner">

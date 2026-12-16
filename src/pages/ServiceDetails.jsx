@@ -6,10 +6,13 @@ import PackageCard from "../components/PackageCard";
 import FAQAccordion from "../components/FAQAccordion";
 import RelatedServices from "../components/RelatedServices";
 import NotFound from "./NotFound";
+import usePageTitle from "../hooks/usePageTitle";
 
 export default function ServiceDetails() {
   const { slug } = useParams();
-  const service = services.find((s) => s.slug === slug && s.isActive);
+   const service = services.find((s) => s.slug === slug && s.isActive);
+
+  usePageTitle(service ? service.title : "Page not found");
 
   // Unknown or inactive slug: show the 404 page
   if (!service) return <NotFound />;

@@ -2,6 +2,7 @@ import { useSearchParams } from "react-router-dom";
 import { FiPhone, FiMail } from "react-icons/fi";
 import EnquiryForm from "../components/EnquiryForm";
 import services from "../data/services";
+import usePageTitle from "../hooks/usePageTitle";
 
 const steps = [
   "Send your enquiry with the details of your flight.",
@@ -10,6 +11,9 @@ const steps = [
 ];
 
 export default function Enquiry() {
+  // inside the component:
+usePageTitle("Plan Your Flight");
+
   const [params] = useSearchParams();
   const slug = params.get("service") || "";
   // ignore unknown or inactive services in the URL

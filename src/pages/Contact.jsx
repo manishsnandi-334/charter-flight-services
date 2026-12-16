@@ -1,6 +1,8 @@
 import { FiPhone, FiMail, FiMapPin, FiClock } from "react-icons/fi";
 import ContactForm from "../components/ContactForm";
 import { contactInfo } from "../data/contactConfig";
+import usePageTitle from "../hooks/usePageTitle";
+
 
 const rows = [
   { icon: FiPhone, label: "Phone", value: contactInfo.phone },
@@ -10,6 +12,8 @@ const rows = [
 ];
 
 export default function Contact() {
+  
+  usePageTitle("Contact Us");
   return (
     <>
       <section className="page-banner">

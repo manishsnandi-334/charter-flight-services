@@ -1,6 +1,10 @@
 import ServiceList from "../components/ServiceList";
+import usePageTitle from "../hooks/usePageTitle";
+
 
 export default function Services() {
+
+usePageTitle("Aviation Services");
   return (
     <>
       <section className="page-banner">

@@ -7,6 +7,9 @@ import TestimonialCard from "../components/TestimonialCard";
 import destinations from "../data/destinations";
 import testimonials from "../data/testimonials";
 import { reasons, promos, stats } from "../data/homeContent";
+import usePageTitle from "../hooks/usePageTitle";
+
+
 
 const highlights = [
   "Joy rides, pilgrimage flights and private charters in one place",
@@ -15,6 +18,8 @@ const highlights = [
 ];
 
 export default function Home() {
+
+usePageTitle("");
   const featured = destinations.filter((d) => d.featured);
 
   return (

@@ -1,5 +1,5 @@
+import { Suspense, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { useEffect } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
@@ -15,7 +15,9 @@ export default function Layout() {
     <>
       <Navbar />
       <main>
-        <Outlet />
+        <Suspense fallback={<div className="page-loader" role="status">Loading…</div>}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </>
