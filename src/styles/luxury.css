@@ -176,3 +176,57 @@ h1, h2 { font-weight: 500; letter-spacing: 0.01em; }
   .hero__bg-img { animation: none; }
   .reveal { opacity: 1; transform: none; }
 }
+/* ============ Rounded cards with a gold edge ============ */
+:root { --radius: 16px; }
+
+.service-card,
+.pkg-card,
+.testimonial,
+.detail-features,
+.vm-card,
+.form-card,
+.promo,
+.dest-card,
+.related__item,
+.map-placeholder {
+  border-radius: 16px;
+}
+
+/* the tilt wrapper must follow the same curve, or the glare and shadow show square corners */
+.tilt__inner,
+.tilt__glare { border-radius: 16px; }
+
+/* service cards: thin gold border, brighter on hover */
+.service-card {
+  border: 1px solid rgba(198, 164, 106, 0.4);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.tilt:hover .service-card {
+  border-color: var(--gold);
+  box-shadow:
+    0 34px 70px -22px rgba(10, 18, 32, 0.5),
+    0 0 0 1px rgba(198, 164, 106, 0.35);
+}
+
+/* package, testimonial and other cards: same thin border */
+.pkg-card,
+.testimonial,
+.vm-card {
+  border: 1px solid rgba(198, 164, 106, 0.35);
+  border-top-width: 3px;
+}
+
+/* photos inside the cards curve with the card */
+.service-card__img { border-radius: 16px 16px 0 0; }
+.pkg-card img { border-radius: 14px 14px 0 0; }
+
+/* smaller touches */
+.btn { border-radius: 8px; }
+.field input, .field select, .field textarea { border-radius: 10px; }
+.chip, .filter-btn { border-radius: 999px; }
+.flight-card { border-radius: 18px; }
+.about-split__img img,
+.about-split__img::before,
+.dest-row__img img { border-radius: 18px; }
+.notice, .alert-success { border-radius: 10px; }
+.service-card__img img { filter: saturate(0.85) contrast(1.05) sepia(0.12); }
