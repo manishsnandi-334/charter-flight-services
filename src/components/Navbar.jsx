@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
 
@@ -14,14 +14,21 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const close = () => setOpen(false);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="navbar">
+    <header className={`navbar ${scrolled ? "is-scrolled" : ""}`}>
       <div className="container navbar__inner">
         <Link to="/" className="navbar__logo" onClick={close}>
-  Charter <span>Flight Services</span>
-</Link>
+          Charter <span>Flight Services</span>
+        </Link>
 
         <nav className={`navbar__links ${open ? "is-open" : ""}`}>
           {links.map((l) => (

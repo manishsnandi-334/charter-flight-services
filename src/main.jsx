@@ -10,7 +10,7 @@ import "./styles/home.css";
 import "./styles/details.css";
 import "./styles/forms.css";
 import "./styles/pages.css";
-
+import "./styles/luxury.css";
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>

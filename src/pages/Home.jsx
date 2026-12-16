@@ -4,12 +4,11 @@ import HeroSection from "../components/HeroSection";
 import ServiceList from "../components/ServiceList";
 import DestinationCard from "../components/DestinationCard";
 import TestimonialCard from "../components/TestimonialCard";
+import Reveal from "../components/Reveal";
 import destinations from "../data/destinations";
 import testimonials from "../data/testimonials";
 import { reasons, promos, stats } from "../data/homeContent";
 import usePageTitle from "../hooks/usePageTitle";
-
-
 
 const highlights = [
   "Joy rides, pilgrimage flights and private charters in one place",
@@ -18,8 +17,7 @@ const highlights = [
 ];
 
 export default function Home() {
-
-usePageTitle("");
+  usePageTitle("");
   const featured = destinations.filter((d) => d.featured);
 
   return (
@@ -63,10 +61,12 @@ usePageTitle("");
       {/* Services */}
       <section className="section section--cream">
         <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">Our services</p>
-            <h2>Choose your flight</h2>
-          </div>
+          <Reveal>
+            <div className="section-head">
+              <p className="eyebrow">Our services</p>
+              <h2>Choose your flight</h2>
+            </div>
+          </Reveal>
           <ServiceList />
         </div>
       </section>
@@ -74,16 +74,20 @@ usePageTitle("");
       {/* Featured destinations */}
       <section className="section">
         <div className="container">
-          <div className="section-head section-head--row">
-            <div>
-              <p className="eyebrow">Destinations</p>
-              <h2>Where we fly</h2>
+          <Reveal>
+            <div className="section-head section-head--row">
+              <div>
+                <p className="eyebrow">Destinations</p>
+                <h2>Where we fly</h2>
+              </div>
+              <Link to="/destinations" className="text-link">View all destinations →</Link>
             </div>
-            <Link to="/destinations" className="text-link">View all destinations →</Link>
-          </div>
+          </Reveal>
           <div className="dest-grid">
-            {featured.map((d) => (
-              <DestinationCard key={d.id} destination={d} />
+            {featured.map((d, i) => (
+              <Reveal key={d.id} delay={i * 100}>
+                <DestinationCard destination={d} />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -131,13 +135,17 @@ usePageTitle("");
       {/* Testimonials */}
       <section className="section section--cream">
         <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">Testimonials</p>
-            <h2>What our customers say</h2>
-          </div>
+          <Reveal>
+            <div className="section-head">
+              <p className="eyebrow">Testimonials</p>
+              <h2>What our customers say</h2>
+            </div>
+          </Reveal>
           <div className="testimonial-grid">
-            {testimonials.map((t) => (
-              <TestimonialCard key={t.id} testimonial={t} />
+            {testimonials.map((t, i) => (
+              <Reveal key={t.id} delay={i * 120}>
+                <TestimonialCard testimonial={t} />
+              </Reveal>
             ))}
           </div>
         </div>

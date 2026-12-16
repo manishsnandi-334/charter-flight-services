@@ -7,12 +7,14 @@ import FAQAccordion from "../components/FAQAccordion";
 import RelatedServices from "../components/RelatedServices";
 import NotFound from "./NotFound";
 import usePageTitle from "../hooks/usePageTitle";
+import useParallax from "../hooks/useParallax";
 
 export default function ServiceDetails() {
   const { slug } = useParams();
-   const service = services.find((s) => s.slug === slug && s.isActive);
+  const service = services.find((s) => s.slug === slug && s.isActive);
 
   usePageTitle(service ? service.title : "Page not found");
+  const heroRef = useParallax();
 
   // Unknown or inactive slug: show the 404 page
   if (!service) return <NotFound />;
@@ -32,10 +34,11 @@ export default function ServiceDetails() {
 
   return (
     <>
-      <section
-        className="detail-hero"
-        style={{ backgroundImage: `url(${service.image})` }}
-      >
+      <section className="detail-hero" ref={heroRef}>
+        <div
+          className="detail-hero__bg"
+          style={{ backgroundImage: `url(${service.image})` }}
+        />
         <div className="detail-hero__overlay" />
         <div className="container detail-hero__content">
           <p className="eyebrow eyebrow--light">
